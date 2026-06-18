@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Liste des colis</h1>
+
+{% for c in colis %}
+
+<div class="card">
+
+<strong>{{ c.tracking_number }}</strong><br>
+{{ c.adress_dep }} → {{ c.adress_arr }}<br>
+{{ c.weight }} kg<br>
+
+{% if c.status == 0 %}
+<span style="color:gray;">Enregistré</span>
+{% elif c.status == 1 %}
+<span style="color:orange;">En cours</span>
+{% else %}
+<span style="color:green;">Livré</span>
+{% endif %}
+
+<br><br>
+
+<a href="/edit/{{ c.id }}"><button>Modifier</button></a>
+<a href="/delete/{{ c.id }}" onclick="return confirm('Supprimer ?')">
+<button style="background:red;">Supprimer</button>
+</a>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

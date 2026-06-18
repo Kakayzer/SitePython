@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Dashboard ColisApp</h1>
+
+<div class="card" style="display:grid;grid-template-columns:repeat(4,1fr);gap:15px;">
+
+    <div>
+        <h3 style="color:blue;">Total</h3>
+        <h2 style="color:blue;">{{ total }}</h2>
+    </div>
+
+    <div>
+        <h3 style="color:gray;">Enregistrés</h3>
+        <h2 style="color:gray;">{{ enregistre }}</h2>
+    </div>
+
+    <div>
+        <h3 style="color:orange;">En cours</h3>
+        <h2 style="color:orange;">{{ en_cours }}</h2>
+    </div>
+
+    <div>
+        <h3 style="color:green;">Livrés</h3>
+        <h2 style="color:green;">{{ livre }}</h2>
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h2>Derniers colis</h2>
+
+    {% for c in colis|slice:":10" %}
+
+        <div style="
+            display:flex;
+            justify-content:space-between;
+            padding:10px;
+            border-bottom:1px solid #eee;
+        ">
+
+            <div>
+                <strong>{{ c.tracking_number }}</strong><br>
+                <small>{{ c.adress_dep }} → {{ c.adress_arr }}</small>
+            </div>
+
+            <div>
+                {% if c.status == 0 %}
+                    <span style="color:gray;">Enregistré</span>
+                {% elif c.status == 1 %}
+                    <span style="color:orange;">En cours</span>
+                {% else %}
+                    <span style="color:green;">Livré</span>
+                {% endif %}
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

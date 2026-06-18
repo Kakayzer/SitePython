@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Tracking</h1>
+
+<div class="card">
+
+<form method="post">
+{% csrf_token %}
+
+<input type="text" name="tracking_number" placeholder="Numéro de suivi" required>
+
+<br><br>
+
+<button type="submit">Rechercher</button>
+
+</form>
+
+</div>
+
+<br>
+
+{% if parcel %}
+
+<div class="card">
+
+<h3>{{ parcel.tracking_number }}</h3>
+
+<p>{{ parcel.adress_dep }} → {{ parcel.adress_arr }}</p>
+
+<p>
+{% if parcel.status == 0 %}
+Enregistré
+{% elif parcel.status == 1 %}
+En cours
+{% else %}
+Livré
+{% endif %}
+</p>
+
+</div>
+
+{% elif error %}
+
+<p style="color:red;">{{ error }}</p>
+
+{% endif %}
+
+{% endblock %}

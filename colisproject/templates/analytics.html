@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Analytics</h1>
+
+<div class="card">
+    <canvas id="chart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+new Chart(document.getElementById('chart'), {
+    type: 'bar',
+    data: {
+        labels: ['Enregistrés', 'En cours', 'Livrés'],
+        datasets: [{
+            label: 'Colis',
+            data: [
+                {{ enregistre }},
+                {{ en_cours }},
+                {{ livre }}
+            ],
+            backgroundColor: ['gray','orange','green'],
+            borderRadius: 10
+        }]
+    },
+    options: {
+        plugins: { legend: { display: false } }
+    }
+});
+</script>
+
+<br>
+
+<a href="/"><button>Retour</button></a>
+
+{% endblock %}

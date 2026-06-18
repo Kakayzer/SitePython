@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+<h2>Modifier un colis</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <p>Poids :</p>
+    <input type="number" name="weight" value="{{ parcel.weight }}" required>
+
+    <br><br>
+
+    <p>Status :</p>
+    <select name="status">
+        <option value="0" {% if parcel.status == 0 %}selected{% endif %}>Enregistré</option>
+        <option value="1" {% if parcel.status == 1 %}selected{% endif %}>En cours</option>
+        <option value="2" {% if parcel.status == 2 %}selected{% endif %}>Livré</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Sauvegarder</button>
+</form>
+
+<br>
+
+<a href="/parcels/">Retour</a>
+
+</div>
+
+{% endblock %}
